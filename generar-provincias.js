@@ -76,14 +76,10 @@ const coverageBreadcrumb = {'@context':'https://schema.org','@type':'BreadcrumbL
 const coverageHtml = replaceTokens(coverageTemplate,{'{{ALL_PROVINCE_LINKS}}':allProvinceLinks,'{{HUB_SCHEMA}}':jsonLd(coverageSchema),'{{HUB_BREADCRUMB}}':jsonLd(coverageBreadcrumb)});
 fs.writeFileSync(path.join(root,'soporte-tecnico-remoto-argentina.html'),minifyHtml(coverageHtml));
 
-// El build regenera este archivo. Conservar las 33 URLs canónicas,
- // incluidas las 4 rutas de Cósmica BOX, sin redirects ni variantes duplicadas.
+// El build regenera las URLs canónicas; no indexa el catálogo retirado ni las demos ficticias.
 const urls = [
-  ['/','1.0',updatedAt],
-  ['/box','0.8','2026-10-26'],
-  ['/box/calendarios-2027','0.6','2026-10-26'],
-  ['/box/stickers','0.6','2026-10-26'],
-  ['/box/stickers-ia','0.6','2026-10-27'],
+  ['/','1.0','2026-12-20'],
+  ['/web','0.9','2026-12-20'],
   ['/planes','0.9',updatedAt],
   ['/serviciotecnico','0.9',updatedAt],
   ['/asistencia.html','0.8',updatedAt],
@@ -93,5 +89,5 @@ const urls = [
 const sitemap = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...urls.map(([url,priority,lastmod]) => `  <url><loc>https://www.cosmica.ar${url}</loc><lastmod>${lastmod}</lastmod><priority>${priority}</priority></url>`),'</urlset>',''].join('\n');
 fs.writeFileSync(path.join(root,'sitemap.xml'),sitemap);
 fs.writeFileSync(path.join(root,'robots.txt'),'User-agent: *\nAllow: /\n\nSitemap: https://www.cosmica.ar/sitemap.xml\n');
-fs.writeFileSync(path.join(root,'llms.txt'),'# Cósmica\n\nSoporte técnico remoto para computadoras en Argentina.\nBase física: Ramírez de Velazco 111, San Salvador de Jujuy.\nServicio técnico presencial en Jujuy: https://www.cosmica.ar/serviciotecnico\nPlanes de servicio: https://www.cosmica.ar/planes\nCobertura nacional: https://www.cosmica.ar/soporte-tecnico-remoto-argentina.html\n');
+fs.writeFileSync(path.join(root,'llms.txt'),'# Cósmica\n\nSoporte técnico remoto para computadoras en Argentina.\nBase física: Ramírez de Velazco 111, San Salvador de Jujuy.\nServicio técnico presencial en Jujuy: https://www.cosmica.ar/serviciotecnico\nPlanes de servicio: https://www.cosmica.ar/planes\nDiseño web: https://www.cosmica.ar/web\nCobertura nacional: https://www.cosmica.ar/soporte-tecnico-remoto-argentina.html\n');
 console.log(`✓ Generadas ${provinces.length} páginas provinciales, el directorio nacional y el sitemap.`);

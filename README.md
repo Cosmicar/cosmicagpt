@@ -23,6 +23,7 @@ Este repositorio contiene exclusivamente la web institucional y comercial de Có
 - Flujo de asistencia remota. AnyDesk como herramienta principal y RustDesk como alternativa coordinada. El historial de la prueba de Remotto se conserva en `ASISTENCIA_REMOTTO.md`.
 - Servicios por intervención **Mercurio**, **Venus** y **Planeta X** en `/planes`.
 - Cósmica.app mantiene Free accesible sin cotización; PRO se presenta comercialmente como **CONSULTAR PRECIO PRO**, con propuesta según negocio y adaptaciones especiales cotizadas aparte. El precio operativo y las suscripciones existentes del SaaS no se modifican desde esta web. Cósmica+ queda retirada; `/plus` redirige a Cósmica.app.
+- Cósmica Web: diseño de sitios informativos para comercios y profesionales en `/web`, con demos ficticias no indexables. Las rutas públicas de Cósmica BOX se retiran y redirigen a `/web`.
 - Contacto por WhatsApp.
 - Directorio nacional y páginas provinciales.
 - SEO, sitemap y datos estructurados: las direcciones absolutas públicas, canonical y sitemap usan `https://www.cosmica.ar/`. Las redirecciones históricas de la aplicación permanecen en `vercel.json`.
