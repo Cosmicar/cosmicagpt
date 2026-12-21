@@ -4,24 +4,8 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/box/calendarios-2027",
-      "destination": "/calendarios-2027.html"
-    },
-    {
-      "source": "/box",
-      "destination": "/box.html"
-    },
-    {
-      "source": "/box/stickers-ia",
-      "destination": "/stickers-ia.html"
-    },
-    {
-      "source": "/box/stickers",
-      "destination": "/stickers-preview.html"
-    },
-    {
-      "source": "/box/stickers-preview",
-      "destination": "/stickers-preview.html"
+      "source": "/web",
+      "destination": "/web.html"
     },
     {
       "source": "/serviciotecnico",
@@ -65,6 +49,36 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/box",
+      "destination": "/web",
+      "permanent": true
+    },
+    {
+      "source": "/box/:path*",
+      "destination": "/web",
+      "permanent": true
+    },
+    {
+      "source": "/box.html",
+      "destination": "/web",
+      "permanent": true
+    },
+    {
+      "source": "/calendarios-2027.html",
+      "destination": "/web",
+      "permanent": true
+    },
+    {
+      "source": "/stickers-preview.html",
+      "destination": "/web",
+      "permanent": true
+    },
+    {
+      "source": "/stickers-ia.html",
+      "destination": "/web",
+      "permanent": true
+    },
     {
       "source": "/plus",
       "destination": "https://app.cosmica.ar/",

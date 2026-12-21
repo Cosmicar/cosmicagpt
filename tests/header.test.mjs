@@ -11,7 +11,7 @@ test('Navegación principal compacta conserva rutas esenciales y agrupa secundar
   assert.ok(section, 'Falta menú de la portada');
   const primary = section.split('<details class="nav-more"')[0];
   const mainRoutes = [...primary.matchAll(/<a[^>]*href="([^"]+)"[^>]*>/g)].map(match => match[1]);
-  assert.deepEqual(mainRoutes, ['#problemas', '/planes', '/box', 'https://app.cosmica.ar/']);
+  assert.deepEqual(mainRoutes, ['#problemas', '/planes', '/web', 'https://app.cosmica.ar/']);
   assert.match(section, /<details class="nav-more" id="navMore">\s*<summary>Más<\/summary>/);
   const more = section.match(/<div class="nav-more-menu">([\s\S]*?)<\/div>/)?.[1];
   assert.ok(more);

@@ -40,6 +40,9 @@ const provinces = provinceData.provinces;
 const provinceFiles = provinces.map(province => `pc-lenta-${province.slug}.html`);
 const requiredFiles = [
   'index.html',
+  'web.html',
+  'marketing/web/styles.css',
+  'marketing/web/demo-photos.webp',
   'asistencia.html',
   'planes.html',
   'serviciotecnico.html',
@@ -108,6 +111,7 @@ const localServiceHtml = read('serviciotecnico.html');
 const homeJs = read('marketing/home.js');
 const provinceCss = read('marketing/province.css');
 balancedDocument(indexHtml, 'index.html');
+balancedDocument(read('web.html'), 'web.html');
 balancedDocument(assistanceHtml, 'asistencia.html');
 balancedDocument(plansHtml, 'planes.html');
 balancedDocument(localServiceHtml, 'serviciotecnico.html');
@@ -281,16 +285,15 @@ for (const province of provinces) {
 
 const sitemap = read('sitemap.xml');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-if (sitemapUrls.length !== 33) fail(`sitemap: se esperaban 33 URLs y hay ${sitemapUrls.length}`);
-if ((sitemap.match(/<lastmod>/g) || []).length !== 33) fail('sitemap: faltan lastmod');
+if (sitemapUrls.length !== 30) fail(`sitemap: se esperaban 30 URLs y hay ${sitemapUrls.length}`);
+if ((sitemap.match(/<lastmod>/g) || []).length !== 30) fail('sitemap: faltan lastmod');
 if (sitemapUrls.includes('https://www.cosmica.ar/plus')) fail('sitemap: no indexar la membresía retirada');
 if (!sitemapUrls.includes('https://www.cosmica.ar/planes')) fail('sitemap: falta la landing de planes');
 if (!sitemapUrls.includes('https://www.cosmica.ar/serviciotecnico')) fail('sitemap: falta la landing de servicio técnico en Jujuy');
 if (new Set(sitemapUrls).size !== sitemapUrls.length) fail('sitemap: URLs duplicadas');
 if (sitemapUrls.some(url => !url.startsWith('https://www.cosmica.ar/'))) fail('sitemap: URLs fuera de www.cosmica.ar');
-for (const boxRoute of ['/box','/box/calendarios-2027','/box/stickers','/box/stickers-ia']) {
-  if (!sitemapUrls.includes(`https://www.cosmica.ar${boxRoute}`)) fail(`sitemap: falta Cósmica BOX ${boxRoute}`);
-}
+if (!sitemapUrls.includes('https://www.cosmica.ar/web')) fail('sitemap: falta Cósmica Web');
+if (sitemapUrls.some(url => new URL(url).pathname.startsWith('/box') || new URL(url).pathname.startsWith('/web/'))) fail('sitemap: catálogo retirado o demo ficticia indexable');
 if (!read('robots.txt').includes('Sitemap: https://www.cosmica.ar/sitemap.xml')) fail('robots.txt: sitemap no canónico');
 for (const province of provinces) {
   const url = `https://www.cosmica.ar/pc-lenta-${province.slug}.html`;

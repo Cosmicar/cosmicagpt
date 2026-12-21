@@ -6,15 +6,15 @@ import { optimizeBrandDelivery } from './optimize-brand-delivery.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
-execFileSync(process.execPath, ['--test', 'tests/analytics.test.mjs', 'tests/assistance.test.mjs', 'tests/plans.test.mjs', 'tests/box.test.mjs', 'tests/header.test.mjs', 'tests/remote-mobile.test.mjs', 'tests/holiday-2026.test.mjs'], { cwd: root, stdio: 'inherit' });
+execFileSync(process.execPath, ['--test', 'tests/analytics.test.mjs', 'tests/assistance.test.mjs', 'tests/plans.test.mjs', 'tests/web.test.mjs', 'tests/header.test.mjs', 'tests/remote-mobile.test.mjs', 'tests/holiday-2026.test.mjs'], { cwd: root, stdio: 'inherit' });
 for (const script of ['validate-project-boundaries', 'sync-brand-contacts', 'validate-marketing', 'sync-brand-markup', 'check-brand-official']) {
   execFileSync(process.execPath, [path.join(root, `scripts/${script}.mjs`)], { cwd: root, stdio: 'inherit' });
 }
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
 const provinces = JSON.parse(fs.readFileSync(path.join(root, 'data/provincias.json'), 'utf8')).provinces;
-const pages = ['index.html', 'box.html', 'stickers-preview.html', 'stickers-ia.html', 'calendarios-2027.html', '404.html', 'planes.html', 'asistencia.html', 'serviciotecnico.html', 'soporte-tecnico-remoto-argentina.html', ...provinces.map(p => `pc-lenta-${p.slug}.html`)];
-const files = [...pages, 'box.css', 'box/muestrario-real.jpg', 'box/stickers-preview.jpg', 'box/stickers-96-general.jpg', 'box/stickers-96-mujeres.jpg', 'box/stickers-96-hombres.jpg', 'box/stickers-ia-48-muestrario.jpg', 'box/calendarios-mignon-2027.jpg', 'box/calendarios-anime-2027-muestrario.jpg', 'box/calendarios-anime-2027-v3-feriados.jpg', 'google83d6e45e153aaa85.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'humans.txt', 'favicon.ico', 'anydesk-id-ejemplo.png'];
+const pages = ['index.html', 'web.html', 'web/gastronomia.html', 'web/estetica.html', 'web/profesionales.html', '404.html', 'planes.html', 'asistencia.html', 'serviciotecnico.html', 'soporte-tecnico-remoto-argentina.html', ...provinces.map(p => `pc-lenta-${p.slug}.html`)];
+const files = [...pages, 'google83d6e45e153aaa85.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'humans.txt', 'favicon.ico', 'anydesk-id-ejemplo.png'];
 function copy(file) {
   const target = path.join(out, file);
   fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -30,7 +30,7 @@ function copyAssets(dir) {
 }
 ['marketing', 'brand'].forEach(copyAssets);
 optimizeBrandDelivery(root, out);
-for (const page of pages.filter(page => page !== '404.html')) {
+for (const page of pages.filter(page => page !== '404.html' && !page.startsWith('web/'))) {
   const target = path.join(out, page);
   const html = fs.readFileSync(target, 'utf8');
   if (!html.includes('</head>')) throw new Error(`${page}: falta head para analítica`);
@@ -70,10 +70,7 @@ for (const [, url] of fs.readFileSync(path.join(out, 'sitemap.xml'), 'utf8').mat
 // Verificar el artefacto final DESPUÉS del generador y la sincronización de marca.
 const canonicalRoutes = new Map([
   ['index.html','/'],
-  ['box.html','/box'],
-  ['calendarios-2027.html','/box/calendarios-2027'],
-  ['stickers-preview.html','/box/stickers'],
-  ['stickers-ia.html','/box/stickers-ia'],
+  ['web.html','/web'],
   ['planes.html','/planes'],
   ['serviciotecnico.html','/serviciotecnico'],
   ['asistencia.html','/asistencia.html'],
@@ -91,9 +88,9 @@ for (const [page, route] of canonicalRoutes) {
 }
 const finalSitemap = fs.readFileSync(path.join(out,'sitemap.xml'),'utf8');
 const finalUrls = [...finalSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-if (publishedCanonicals.size !== 33 || finalUrls.length !== 33 ||
-    new Set(finalUrls).size !== 33 || finalUrls.some(url => !publishedCanonicals.has(url))) {
-  throw new Error('sitemap.xml debe reflejar exactamente 33 canonicals publicados');
+if (publishedCanonicals.size !== 30 || finalUrls.length !== 30 ||
+    new Set(finalUrls).size !== 30 || finalUrls.some(url => !publishedCanonicals.has(url))) {
+  throw new Error('sitemap.xml debe reflejar exactamente 30 canonicals publicados');
 }
 if (!fs.readFileSync(path.join(out,'robots.txt'),'utf8').includes('Sitemap: https://www.cosmica.ar/sitemap.xml')) {
   throw new Error('robots.txt no apunta al sitemap canónico');

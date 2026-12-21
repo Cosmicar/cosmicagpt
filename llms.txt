@@ -4,4 +4,5 @@ Soporte técnico remoto para computadoras en Argentina.
 Base física: Ramírez de Velazco 111, San Salvador de Jujuy.
 Servicio técnico presencial en Jujuy: https://www.cosmica.ar/serviciotecnico
 Planes de servicio: https://www.cosmica.ar/planes
+Diseño web: https://www.cosmica.ar/web
 Cobertura nacional: https://www.cosmica.ar/soporte-tecnico-remoto-argentina.html

@@ -1,3 +1,9 @@
+## 2026-12-20 · Lanzamiento de Cósmica Web
+
+- Nuevo servicio de diseño de sitios informativos en `/web`, promoción Express para los primeros tres clientes, plan Profesional y Care opcional. Tres demos ficticias no indexables y consultas al WhatsApp oficial.
+- Portada y navegación comercial destacan Cósmica Web. Se retira Cósmica BOX de la oferta publicada, con redirecciones de sus rutas históricas; no se borran productos ni archivos fuente.
+- Sin cambios de DNS, SaaS, tarifas de soporte técnico, pagos ni suscripciones existentes.
+
 ## 2026-11-27 · Descarga de AnyDesk visible desde el inicio
 
 - La guía de asistencia abre con el botón oficial **Descargar AnyDesk para Windows**, antes de la fotografía y de los pasos.
